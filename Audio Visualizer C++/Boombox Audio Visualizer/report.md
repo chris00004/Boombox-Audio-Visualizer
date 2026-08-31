@@ -1,0 +1,37 @@
+Final Project Phase 2 Report
+- Design summary:
+  - Dark area with a small area in the center illuminated by two sets of cone lights (green & purple). The ground is a green and black stone texture with my boombox mesh sitting in the center. The mesh squashes and stretches based on the current audio track. The user can toggle between the mesh reacting to amplitude or frequency by pressing [space]. The camera orbits around the mesh and its field of view is determined by the same amplitude/frequency toggle to match the mesh's movement.
+  - Overall I think it's very close in style and energy to what I was imagining in my head when writing the first document, and in practice some things were changed but overall the project stayed faithful to the concept.
+  - Changes include:
+    - camera system changing FOV instead of moving to preset angles
+    - user decides what aspect of the audio the mesh and camera respond to instead of mesh: frequency, camera: amplitude
+    - The new audio track choice has a much stronger range of amplitude and frequency which reflect the systems I made stronger. The old song and two other audio tracks remain in the files and code to be easily swapped in main() under an Audio Tracks region#
+- Implementation summary:
+  - Program Structure:
+    - Main.cpp -> runs project logic
+    - Mesh.cpp/.h -> holds logic for drawing & loading the mesh
+    - AudioSystem.cpp/.h -> holds all audio related functions/logic uses FFTAnalyzer, portAudio, and sndfile.h to support audio loading, playing, and analyzation
+      - Loads WAV files
+      - Plays audio
+      - Stops audio
+      - Gets sample rate
+      - Gets Channels
+      - Gets amplitude, smoothedAmp
+      - Gets frequency, smoothedFreq, compressedFreq
+    - FFTAnalyzer.cpp/.h -> reads frequency windows using Kiss_fft
+      - Processes audio samples
+      - Finds the dominant frequency
+    - Renderer.cpp/.h -> handles drawing visuals
+      - Sets up lighting
+      - Loads model, texture, etc. data
+      - Draws mesh
+      - Draws plane
+      - Set 2D render settings
+      - Set 3D render settings
+    - TextureLoader.cpp/.h -> single function that loads textures
+      - Loads textures
+      - Has this dedicated class simply to load textures in classes like Renderer.cpp without needing to access main.cpp
+    - Program screenshot
+      - ![ScreenShot!](programScreenShot.png)
+- Lessons learned:
+  - The main lesson I learned was to not follow my initial plan so directly. I had to use different external systems than planned due to many issues with those written in plan 1. I need to go in expecting to need to recalculate the structure, which I did not and ran into many pitfalls making me restructure half way through.
